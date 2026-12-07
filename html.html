@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML | CET138 ePortfolio | Kapil Dev Pudasaini</title>
+<meta name="description" content="ePortfolio for CET138 Full Stack Development at the University of Sunderland by Kapil Dev Pudasaini.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<a class="visually-hidden-focusable" href="#main">Skip to content</a>
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNav" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Kapil Dev Pudasaini</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li><li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li><li class="nav-item"><a class="nav-link active" href="html.html" aria-current="page">HTML</a></li><li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li><li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li><li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+        <li class="nav-item"><button class="btn btn-sm btn-outline-secondary ms-lg-3" id="themeToggle" type="button" aria-label="Switch between light and dark theme"><i class="bi bi-moon-stars" aria-hidden="true"></i></button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<main id="main">
+<section id="html" class="sec">
+  <div class="container"><div class="row g-5">
+    <div class="col-lg-3"><h2>HTML</h2></div>
+    <div class="col-lg-9 prose">
+      <p><strong>HyperText Markup Language</strong> describes the <em>meaning and structure</em> of a web page. It doesn't decide how things look (that is CSS) or how they behave (JavaScript). A browser reads the HTML and builds the DOM, a tree of elements it can display.</p>
+      <p>An <strong>element</strong> is an opening tag, content and a closing tag: <code>&lt;p&gt;Hello&lt;/p&gt;</code>. <strong>Attributes</strong> add information inside the opening tag, as in <code>href</code> on a link or <code>alt</code> on an image. Every page needs the same skeleton:</p>
+      <pre class="code"><code class="language-html">&lt;!DOCTYPE html&gt;           &lt;!-- tells the browser this is HTML5 --&gt;
+&lt;html lang="en"&gt;           &lt;!-- root element, language helps screen readers --&gt;
+  &lt;head&gt;                   &lt;!-- information about the page, not shown --&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Page title&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;                   &lt;!-- everything the visitor sees --&gt;
+    &lt;h1&gt;Main heading&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      <p><strong>Semantic HTML</strong> means choosing elements for their meaning: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code> rather than a <code>&lt;div&gt;</code> for everything. This portfolio uses them. Semantics help <strong>accessibility</strong> (screen readers announce landmarks, one <code>&lt;h1&gt;</code> and ordered headings give a usable outline, <code>alt</code> text describes images, every input needs a <code>&lt;label&gt;</code>) and <strong>SEO</strong> (search engines rely on the title, meta description, headings and meaningful link text).</p>
+
+      <article class="demo">
+        <h3 class="h6">1. Headings, paragraphs and links</h3>
+        <p class="small">Headings create a hierarchy, paragraphs hold text, and <code>&lt;a&gt;</code> connects pages.</p>
+        <div class="live" id="h1demo">
+          <h4>Module overview</h4>
+          <h5>Assessment</h5>
+          <p>CET138 is assessed through an <strong>ePortfolio</strong>. Read the <a href="https://www.sunderland.ac.uk" target="_blank" rel="noopener">University of Sunderland website</a> for course information.</p>
+        </div>
+        <div class="codebox" data-from="#h1demo"></div>
+        <p class="how">Output: two headings of decreasing size, one paragraph with bold text, and a link that opens in a new tab. <code>rel="noopener"</code> is a security precaution for <code>target="_blank"</code>.</p>
+      </article>
+
+      <article class="demo">
+        <h3 class="h6">2. Images and lists</h3>
+        <div class="live" id="h2demo">
+          <img src="assets/images/sample.svg" alt="Diagram of a browser sending a request to a server" width="160" height="90">
+          <ul><li>HTML &ndash; structure</li><li>CSS &ndash; presentation</li><li>JavaScript &ndash; behaviour</li></ul>
+          <ol><li>Write the markup</li><li>Style it</li><li>Add behaviour</li></ol>
+        </div>
+        <div class="codebox" data-from="#h2demo"></div>
+        <p class="how">Output: an image, a bulleted list and a numbered list. <code>&lt;ul&gt;</code> is for unordered items, <code>&lt;ol&gt;</code> where order matters. The <code>alt</code> text is read aloud for screen-reader users and shown if the image fails; width and height stop the layout jumping while it loads.</p>
+      </article>
+
+      <article class="demo">
+        <h3 class="h6">3. Tables</h3>
+        <div class="live" id="h3demo">
+          <table class="table table-sm">
+            <caption>Technologies in CET138</caption>
+            <thead><tr><th scope="col">Technology</th><th scope="col">Role</th></tr></thead>
+            <tbody>
+              <tr><td>HTML</td><td>Structure</td></tr>
+              <tr><td>CSS</td><td>Presentation</td></tr>
+              <tr><td>JavaScript</td><td>Behaviour</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="codebox" data-from="#h3demo"></div>
+        <p class="how">Output: a three-row table with a caption. Tables are for tabular data, not layout. <code>&lt;th scope="col"&gt;</code> tells assistive technology which cells are column headings. (The <code>table table-sm</code> classes are Bootstrap styling only.)</p>
+      </article>
+
+      <article class="demo">
+        <h3 class="h6">4. Forms and input elements</h3>
+        <div class="live" id="h4demo">
+          <form class="demo-form" novalidate>
+            <label for="fName">Full name</label>
+            <input id="fName" name="name" type="text" required autocomplete="name">
+            <label for="fMail">Email</label>
+            <input id="fMail" name="email" type="email" required autocomplete="email">
+            <label for="fLevel">Study level</label>
+            <select id="fLevel" name="level"><option>Year 1</option><option>Year 2</option><option>Year 3</option></select>
+            <label><input type="checkbox" name="news"> Send me updates</label>
+            <button type="submit">Submit</button>
+          </form>
+        </div>
+        <div class="codebox" data-from="#h4demo"></div>
+        <p class="how">Output: a working form. Each <code>for</code> attribute matches an input's <code>id</code>, so clicking a label focuses the field. The <code>type</code> attribute gives mobile keyboards and built-in checks (email format). On a real site <code>action</code> and <code>method</code> would send the data to a back end; here JavaScript intercepts submit.</p>
+        <output class="small d-block" id="formOut" aria-live="polite"></output>
+      </article>
+    </div>
+  </div></div>
+</section>
+</main>
+<footer class="foot"><div class="container d-flex flex-wrap justify-content-between gap-2">
+  <span>&copy; 2026 Kapil Dev Pudasaini. University of Sunderland, CET138 Full Stack Development.</span>
+  <span>Built with HTML5, CSS3, Bootstrap 5 and vanilla JavaScript.</span>
+</div></footer>
+<button id="toTop" class="btn btn-ink" type="button" aria-label="Back to top" hidden><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

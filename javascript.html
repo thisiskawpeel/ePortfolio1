@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript | CET138 ePortfolio | Kapil Dev Pudasaini</title>
+<meta name="description" content="ePortfolio for CET138 Full Stack Development at the University of Sunderland by Kapil Dev Pudasaini.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<a class="visually-hidden-focusable" href="#main">Skip to content</a>
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNav" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Kapil Dev Pudasaini</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li><li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li><li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li><li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li><li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li><li class="nav-item"><a class="nav-link active" href="javascript.html" aria-current="page">JavaScript</a></li>
+        <li class="nav-item"><button class="btn btn-sm btn-outline-secondary ms-lg-3" id="themeToggle" type="button" aria-label="Switch between light and dark theme"><i class="bi bi-moon-stars" aria-hidden="true"></i></button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<main id="main">
+<section id="javascript" class="sec alt">
+  <div class="container"><div class="row g-5">
+    <div class="col-lg-3"><h2>JavaScript</h2></div>
+    <div class="col-lg-9 prose">
+      <p><strong>JavaScript</strong> is the programming language of the browser. It makes pages interactive: it responds to clicks, validates forms, changes the page without reloading and requests data from servers. It can also run on servers through Node.js, which is why a full stack developer can use one language throughout.</p>
+      <pre class="code"><code class="language-javascript">const name = "Kapil";               // string: const can't be reassigned
+let count = 0;                      // number: let can change
+const modules = ["HTML", "CSS"];    // array
+const student = { name, year: 1 };  // object (key/value pairs)
+const isPass = count + 1 &gt;= 1;      // boolean from an operator comparison
+
+if (isPass) { console.log("pass"); } else { console.log("retry"); }
+for (const m of modules) { console.log(m); }          // loop
+const double = (n) =&gt; n * 2;                          // function</code></pre>
+      <p>On the page, JavaScript uses the <strong>DOM</strong> to find elements (<code>document.querySelector</code>), changes them (<code>textContent</code>, <code>classList</code>, <code>createElement</code>) and reacts to <strong>events</strong> through <code>addEventListener</code>. <strong>JSON</strong> is the text format for exchanging data (<code>JSON.parse</code>, <code>JSON.stringify</code>). Network calls take time, so they are <strong>asynchronous</strong>: <code>fetch()</code> returns a <strong>Promise</strong>, and <code>async/await</code> lets you write it in a readable top-to-bottom style, with <code>try/catch</code> for errors.</p>
+      <p>Three working demonstrations follow, each with the code that runs it.</p>
+
+      <div class="demo" id="colDemo">
+        <h3 class="h6">Colour-changing interface (events + DOM styles)</h3>
+        <div id="colBox" class="colbox">Pick a colour</div>
+        <div class="d-flex gap-2 my-2 flex-wrap"><button class="btn btn-sm btn-outline-ink swatch" data-c="#3d5f66" type="button">Teal</button><button class="btn btn-sm btn-outline-ink swatch" data-c="#e8d9b5" type="button">Sand</button><button class="btn btn-sm btn-outline-ink swatch" data-c="#222222" type="button">Charcoal</button><input type="color" id="colPick" aria-label="Custom colour" class="form-control form-control-color"></div>
+        <div class="codebox" data-fn="setColour"></div>
+        <p class="how">Logic: <code>setColour</code> sets the background, then calculates the colour's brightness from its red, green and blue values and chooses white or black text so it stays readable.</p>
+      </div>
+
+      <div class="demo" id="dynDemo">
+        <h3 class="h6">Dynamic content from JSON (arrays, objects, loops, DOM)</h3>
+        <select id="dynFilter" class="form-select form-select-sm w-auto d-inline-block" aria-label="Filter topics"><option value="all">All topics</option><option value="front">Front end</option><option value="back">Back end</option></select>
+        <ul id="dynList" class="mt-2"></ul>
+        <div class="codebox" data-fn="renderTopics"></div>
+        <p class="how">Logic: a JSON string is parsed into an array of objects, <code>filter</code> keeps matching items, and a loop builds one <code>&lt;li&gt;</code> per item. Using <code>textContent</code> rather than <code>innerHTML</code> avoids injecting unsafe markup.</p>
+      </div>
+
+      <div class="demo" id="fetchDemo">
+        <h3 class="h6">Fetch API, promises and async/await</h3>
+        <button class="btn btn-sm btn-ink" id="fetchBtn" type="button">Fetch a sample task</button>
+        <pre class="code"><code id="fetchOut" class="language-json">Press the button.</code></pre>
+        <div class="codebox" data-fn="loadTask"></div>
+        <p class="how">Logic: <code>await fetch</code> pauses this function (not the page) until the server responds. A non-2xx status doesn't throw by itself, so I check <code>response.ok</code> and throw. <code>catch</code> shows a clear message if the network is down. This calls a public practice API and needs internet access.</p>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+<footer class="foot"><div class="container d-flex flex-wrap justify-content-between gap-2">
+  <span>&copy; 2026 Kapil Dev Pudasaini. University of Sunderland, CET138 Full Stack Development.</span>
+  <span>Built with HTML5, CSS3, Bootstrap 5 and vanilla JavaScript.</span>
+</div></footer>
+<button id="toTop" class="btn btn-ink" type="button" aria-label="Back to top" hidden><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

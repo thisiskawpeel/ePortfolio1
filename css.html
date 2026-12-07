@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS | CET138 ePortfolio | Kapil Dev Pudasaini</title>
+<meta name="description" content="ePortfolio for CET138 Full Stack Development at the University of Sunderland by Kapil Dev Pudasaini.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<a class="visually-hidden-focusable" href="#main">Skip to content</a>
+<nav class="navbar navbar-expand-lg sticky-top" id="mainNav" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Kapil Dev Pudasaini</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li><li class="nav-item"><a class="nav-link" href="fullstack.html">Full Stack</a></li><li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li><li class="nav-item"><a class="nav-link active" href="css.html" aria-current="page">CSS</a></li><li class="nav-item"><a class="nav-link" href="bootstrap.html">Bootstrap</a></li><li class="nav-item"><a class="nav-link" href="javascript.html">JavaScript</a></li>
+        <li class="nav-item"><button class="btn btn-sm btn-outline-secondary ms-lg-3" id="themeToggle" type="button" aria-label="Switch between light and dark theme"><i class="bi bi-moon-stars" aria-hidden="true"></i></button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<main id="main">
+<section id="css" class="sec alt">
+  <div class="container"><div class="row g-5">
+    <div class="col-lg-3"><h2>CSS</h2></div>
+    <div class="col-lg-9 prose">
+      <p><strong>Cascading Style Sheets</strong> control presentation: colour, fonts, spacing and layout. Without CSS every page would be unstyled black text, and separating style from content lets one stylesheet restyle a whole site. A rule has a <em>selector</em> and <em>declarations</em>:</p>
+      <pre class="code"><code class="language-css">/* selector { property: value; } */
+.btn-ink { background: #1d1f21; color: #fff; }   /* class selector */
+#mainNav { top: 0; }                              /* id selector (unique) */
+a:hover  { text-decoration: underline; }          /* pseudo-class */
+:root    { --accent: #3d5f66; }                   /* CSS variable */</code></pre>
+      <p>CSS can be <strong>inline</strong> (<code>style="..."</code> on one element, hard to maintain), <strong>internal</strong> (a <code>&lt;style&gt;</code> block) or <strong>external</strong> (a linked <code>.css</code> file, which this site uses). Classes can be reused many times; an id should appear once. "Cascading" means that when rules conflict, specificity and source order decide the winner.</p>
+      <p><strong>Positioning</strong> (<code>static</code>, <code>relative</code>, <code>absolute</code>, <code>fixed</code>, <code>sticky</code>) and the <strong>display</strong> property control flow: <code>block</code> fills the line, <code>inline</code> flows with text, and <code>flex</code>/<code>grid</code> create layout containers. <strong>Media queries</strong> such as <code>@media (max-width: 768px)</code> apply rules only at certain screen sizes, which is the basis of responsive design. <strong>Transitions</strong> animate between states (a hover), and <strong>@keyframes</strong> animations run a defined sequence.</p>
+
+      <h3 class="h5">The box model</h3>
+      <p>Every element is a box: <strong>content</strong>, surrounded by <strong>padding</strong>, then <strong>border</strong>, then <strong>margin</strong>. With <code>box-sizing: border-box</code>, width includes padding and border, which makes sizing predictable.</p>
+      <div class="boxmodel" aria-label="Box model diagram"><div class="m">margin<div class="b">border<div class="p">padding<div class="c">content</div></div></div></div></div>
+
+      <div class="demo" id="pgDemo">
+        <h3 class="h6">Demonstration: styling playground</h3>
+        <p class="small">Change the values; the box and the generated CSS update live.</p>
+        <div class="row g-3 align-items-center">
+          <div class="col-md-5">
+            <label class="form-label small mb-0" for="pgPad">Padding: <output id="pgPadV">20</output>px</label><input class="form-range" id="pgPad" type="range" min="0" max="60" value="20">
+            <label class="form-label small mb-0" for="pgRad">Border radius: <output id="pgRadV">6</output>px</label><input class="form-range" id="pgRad" type="range" min="0" max="50" value="6">
+            <label class="form-label small mb-0" for="pgBor">Border width: <output id="pgBorV">2</output>px</label><input class="form-range" id="pgBor" type="range" min="0" max="12" value="2">
+            <label class="form-label small mb-0" for="pgFont">Font size: <output id="pgFontV">18</output>px</label><input class="form-range" id="pgFont" type="range" min="12" max="32" value="18">
+            <label class="form-label small mb-0" for="pgCol">Colour</label><input class="form-control form-control-color" id="pgCol" type="color" value="#3d5f66">
+          </div>
+          <div class="col-md-7"><div class="pgstage"><div id="pgBox">Styled with CSS</div></div></div>
+        </div>
+        <pre class="code"><code id="pgCode" class="language-css"></code></pre>
+        <p class="how">How it works: each input's <code>input</code> event sets properties on <code>box.style</code>, and the CSS text is rebuilt from the same values, so the code always matches what you see.</p>
+      </div>
+
+      <div class="demo" id="fgDemo">
+        <h3 class="h6">Demonstration: Flexbox versus Grid</h3>
+        <p class="small"><strong>Flexbox</strong> lays items out in one dimension (a row or column) and distributes space along it. <strong>Grid</strong> controls rows and columns together. Switch between them with the same six items.</p>
+        <div class="btn-group btn-group-sm mb-2" role="group" aria-label="Layout mode">
+          <button class="btn btn-outline-ink active" data-mode="flex" type="button">Flexbox</button>
+          <button class="btn btn-outline-ink" data-mode="grid" type="button">Grid</button>
+        </div>
+        <select id="fgJustify" class="form-select form-select-sm d-inline-block w-auto ms-2" aria-label="justify-content value"><option>flex-start</option><option>center</option><option>space-between</option><option>space-around</option></select>
+        <div id="fgBox" class="fgbox mt-2"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i></div>
+        <pre class="code"><code id="fgCode" class="language-css"></code></pre>
+        <p class="how">Flex wraps items in a row and <code>justify-content</code> spaces them along it. Grid ignores that and places items into three equal columns created by <code>grid-template-columns: repeat(3, 1fr)</code>. Use Flexbox for components such as navbars, Grid for page-level layouts.</p>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+<footer class="foot"><div class="container d-flex flex-wrap justify-content-between gap-2">
+  <span>&copy; 2026 Kapil Dev Pudasaini. University of Sunderland, CET138 Full Stack Development.</span>
+  <span>Built with HTML5, CSS3, Bootstrap 5 and vanilla JavaScript.</span>
+</div></footer>
+<button id="toTop" class="btn btn-ink" type="button" aria-label="Back to top" hidden><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
